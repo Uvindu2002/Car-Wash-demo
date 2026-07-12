@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crystal Shine Car Wash
+
+A premium, animated marketing site for a car wash & detailing business, built with Next.js 16 (App Router), TypeScript, and Tailwind CSS v4.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site. `npm run build && npm run start` runs a production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** (App Router, Turbopack)
+- **Tailwind CSS v4** (CSS-first `@theme` config in `src/app/globals.css`)
+- **Framer Motion** for scroll reveals and micro-interactions
+- **React Hook Form** for the Booking and Contact forms
+- **Swiper** for the testimonials carousel
+- **next-themes** for dark mode
+- **lucide-react** / **react-icons** for iconography
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/*` — one route per page (Home, About, Services, Pricing, Gallery, Testimonials, Booking, Contact, FAQ, Privacy Policy, Terms) plus `sitemap.ts`, `robots.ts`, and `api/booking` / `api/contact` route handlers (currently mocked — wire these up to your real backend/email provider).
+- `src/components/*` — grouped by feature (`layout`, `home`, `services`, `pricing`, `gallery`, `testimonials`, `booking`, `contact`, `ui`).
+- `src/data/*` — editable content for services, pricing, testimonials, gallery, and FAQ.
+- `src/lib/site-config.ts` — business info (name, contact details, hours, social links, nav) in one place.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Visuals (hero, gallery, cards) use custom SVG illustrations, gradients, and glassmorphism instead of stock photography, since no real brand photos were provided. Swap in real photos via `next/image` — `images.remotePatterns` in `next.config.ts` is already pre-configured for Unsplash/Pexels.
+- Fonts intentionally use the system font stack (no `next/font/google`) so the build never depends on network access to Google Fonts.

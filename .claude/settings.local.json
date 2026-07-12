@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx eslint *)",
+      "Bash(find / -iname \"*geist*\" -path \"*next*font*\" 2>/dev/null | head -20; find \"/d/New folder \\(9\\)/Car wash/node_modules/next/dist\" -iname \"*google*\" -maxdepth 4 2>/dev/null | head)",
+      "Read(//d//**)",
+      "Bash(curl -s -o /dev/null -w \"HTTP:%{http_code} TIME:%{time_total}\\\\n\" --max-time 10 \"https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap\" -A \"Mozilla/5.0\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP:%{http_code}\\\\n\" --max-time 10 https://www.google.com)",
+      "Bash(echo \"started with pid $!\")",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s -X POST http://localhost:3000/api/booking -H \"Content-Type: application/json\" -d '{\"name\":\"Test User\",\"phone\":\"555\",\"email\":\"a@b.com\",\"vehicleType\":\"SUV\",\"vehicleModel\":\"RAV4\",\"service\":\"basic-wash\",\"date\":\"2026-08-01\",\"time\":\"10:00 AM\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/booking -H \"Content-Type: application/json\" -d '{\"name\":\"Test User\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/contact -H \"Content-Type: application/json\" -d '{\"name\":\"Test\",\"email\":\"a@b.com\",\"message\":\"Hi there\"}')",
+      "Bash(tail -80 /tmp/dev.log 2>/dev/null | grep -iE \"error|warn\" | grep -v \"npm warn EBADENGINE\" | head -60)",
+      "Read(//tmp/**)"
+    ]
+  }
+}
